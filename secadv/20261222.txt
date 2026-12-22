@@ -3,7 +3,7 @@ OpenSSL Security Advisory [22nd December 2026]
 
 The issues listed below have been fixed in the public openssl/openssl
 repository on GitHub. Releases containing these fixes are scheduled
-for 12th January 2027.
+for 26th January 2027.
 
 Excessive Memory Allocation in DTLS Handshake Message Reassembly (CVE-2026-95690)
 =================================================================================
