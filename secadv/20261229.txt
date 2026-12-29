@@ -168,6 +168,60 @@ OpenSSL 1.0.2 users should upgrade to OpenSSL 1.0.2zu.
 This issue was reported on 15 November 2026 by Chris Rohlf (Anthropic Research).
 The fix has been developed by Jakub Zelenka.
 
+Client Certificate Verification Bypass in TLS Renegotiation with GOST Key Exchange (CVE-2026-136763)
+====================================================================================================
+
+Severity: Low
+
+Issue summary: A server that uses GOST key exchange cipher suites and requests
+a client certificate may complete a renegotiation without a CertificateVerify
+message, because a flag set during the GOST key exchange is not cleared for
+the next handshake.
+
+Impact summary: A client able to perform the GOST key exchange, against a
+server configured with GOST cipher suites and client certificate
+authentication, can present any certificate the server trusts in a
+renegotiation and be accepted as its owner without holding the corresponding
+private key.
+
+CWE: CWE-295: Improper Certificate Validation
+
+Description: In a TLS 1.2 or earlier handshake that requests a client
+certificate, the client proves possession of its private key with a
+CertificateVerify message. When the GOST key exchange is used, the client's
+certificate key is used in the key exchange itself, so the key exchange handler
+sets a flag recording that CertificateVerify may be skipped. OpenSSL does not
+clear that flag when the connection is renegotiated, so the second handshake
+completes without a CertificateVerify message.
+
+Only servers that use GOST key exchange cipher suites through the GOST engine,
+on TLS 1.2 or earlier, and request a client certificate in every handshake
+reach this code. The default OpenSSL TLS implementation does not offer GOST
+cipher suites; an application must load the GOST engine and configure them.
+
+An attacker who meets both conditions can present any certificate the server
+trusts in the renegotiation and be treated as its owner without the private
+key. The non-default configuration and the rare server application scenario
+limit the severity.
+
+FIPS impact: no
+The affected code is outside the FIPS module boundary.
+
+OpenSSL 3.5, 3.0 and 1.1.1 are vulnerable to this issue.
+
+OpenSSL 4.1, 4.0 and 1.0.2 are not affected by this issue.
+
+OpenSSL 4.1 users should upgrade to OpenSSL 4.1.1.
+OpenSSL 4.0 users should upgrade to OpenSSL 4.0.5.
+OpenSSL 3.5 users should upgrade to OpenSSL 3.5.11.
+
+Premium support customers only:
+OpenSSL 3.0 users should upgrade to OpenSSL 3.0.25.
+OpenSSL 1.1.1 users should upgrade to OpenSSL 1.1.1zl.
+
+This issue was reported on 22 November 2026 by Areg Gasparyan.
+The fix has been developed by Areg Gasparyan.
+
 General Advisory Notes
 ======================
 
