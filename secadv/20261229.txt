@@ -3,7 +3,7 @@ OpenSSL Security Advisory [29th December 2026]
 
 The issues listed below have been fixed in the public openssl/openssl
 repository on GitHub. Releases containing these fixes are scheduled
-for 19th January 2027.
+for 26th January 2027.
 
 Nonce Truncation in Provider CCM Ciphers After Post-Key Parameter Changes (CVE-2026-72896)
 ==========================================================================================
@@ -211,8 +211,6 @@ OpenSSL 3.5, 3.0 and 1.1.1 are vulnerable to this issue.
 
 OpenSSL 4.1, 4.0 and 1.0.2 are not affected by this issue.
 
-OpenSSL 4.1 users should upgrade to OpenSSL 4.1.1.
-OpenSSL 4.0 users should upgrade to OpenSSL 4.0.5.
 OpenSSL 3.5 users should upgrade to OpenSSL 3.5.11.
 
 Premium support customers only:
